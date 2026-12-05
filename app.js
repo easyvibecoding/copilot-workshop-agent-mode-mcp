@@ -119,7 +119,9 @@ function renderTodos() {
       currentFilter === "active"
         ? "目前沒有未完成的待辦事項。"
         : currentFilter === "completed"
-          ? "目前沒有已完成的待辦事項。"
+          ? todos.length > 0
+            ? "目前沒有已完成的事項。取消完成的項目仍保留在清單中，可切換「全部」或「未完成」查看。"
+            : "目前沒有已完成的待辦事項。"
           : "還沒有任何待辦事項,新增一個吧!";
   }
   remainingCount.textContent = `未完成: ${unfinishedCount} 項`;
