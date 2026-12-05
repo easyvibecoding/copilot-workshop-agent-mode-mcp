@@ -1,16 +1,51 @@
 :root {
   color-scheme: light;
   --page: #f2f4ef;
+  --page-glow: rgb(218 231 220 / 70%);
+  --page-start: #f7f7f1;
+  --page-end: #edf3ef;
   --surface: #ffffff;
+  --surface-border: rgb(255 255 255 / 90%);
+  --input-surface: #fbfcfa;
   --ink: #26332f;
   --muted: #75817c;
+  --placeholder: #98a19c;
+  --page-note: #87918c;
   --line: #e4e9e4;
   --accent: #286c58;
   --accent-hover: #1f5848;
   --accent-soft: #e8f2ed;
   --danger: #b74d40;
   --danger-soft: #fff0ed;
+  --button-text: #ffffff;
+  --focus-ring: rgb(40 108 88 / 35%);
+  --input-focus-ring: rgb(40 108 88 / 13%);
   --shadow: 0 22px 60px rgb(34 54 46 / 9%), 0 3px 12px rgb(34 54 46 / 4%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #171f1c;
+  --page-glow: rgb(54 83 70 / 38%);
+  --page-start: #202a26;
+  --page-end: #151c19;
+  --surface: #252f2b;
+  --surface-border: rgb(255 255 255 / 7%);
+  --input-surface: #1c2521;
+  --ink: #e6eee9;
+  --muted: #a0ada6;
+  --placeholder: #83928a;
+  --page-note: #829188;
+  --line: #3b4842;
+  --accent: #83c9aa;
+  --accent-hover: #a0d9bd;
+  --accent-soft: #2e443a;
+  --danger: #f08a7b;
+  --danger-soft: #482e2b;
+  --button-text: #17241d;
+  --focus-ring: rgb(131 201 170 / 48%);
+  --input-focus-ring: rgb(131 201 170 / 20%);
+  --shadow: 0 22px 60px rgb(0 0 0 / 28%), 0 3px 12px rgb(0 0 0 / 16%);
 }
 
 * {
@@ -23,8 +58,8 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 12% 8%, rgb(218 231 220 / 70%), transparent 34rem),
-    linear-gradient(145deg, #f7f7f1 0%, var(--page) 52%, #edf3ef 100%);
+    radial-gradient(ellipse at 12% 8%, var(--page-glow), transparent 34rem),
+    linear-gradient(145deg, var(--page-start) 0%, var(--page) 52%, var(--page-end) 100%);
   font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.55;
@@ -52,13 +87,41 @@ button {
   padding: 38px 40px 24px;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgb(255 255 255 / 90%);
+  border: 1px solid var(--surface-border);
   border-radius: 20px;
   box-shadow: var(--shadow);
 }
 
 .card-header {
   margin-bottom: 27px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  min-height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
 }
 
 .eyebrow {
@@ -95,7 +158,7 @@ h1 {
   min-height: 48px;
   padding: 0 15px;
   color: var(--ink);
-  background: #fbfcfa;
+  background: var(--input-surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   outline: none;
@@ -103,12 +166,12 @@ h1 {
 }
 
 .add-form input::placeholder {
-  color: #98a19c;
+  color: var(--placeholder);
 }
 
 .add-form input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(40 108 88 / 13%);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
 }
 
 .add-button {
@@ -116,7 +179,7 @@ h1 {
   min-width: 76px;
   min-height: 48px;
   padding: 0 18px;
-  color: #fff;
+  color: var(--button-text);
   font-weight: 650;
   background: var(--accent);
   border: 0;
@@ -130,6 +193,35 @@ h1 {
 
 .add-button:active {
   transform: translateY(1px);
+}
+
+.filter-group {
+  display: flex;
+  gap: 7px;
+  margin: -5px 0 16px;
+}
+
+.filter-button {
+  min-height: 40px;
+  padding: 0 14px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.filter-button:hover {
+  color: var(--ink);
+  background: var(--input-surface);
+}
+
+.filter-button.is-selected {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--line);
+  font-weight: 650;
 }
 
 .todo-list {
@@ -225,7 +317,7 @@ h1 {
 
 .page-note {
   margin: 18px 0 0;
-  color: #87918c;
+  color: var(--page-note);
   font-size: 13px;
 }
 
@@ -241,7 +333,7 @@ h1 {
 }
 
 :focus-visible {
-  outline: 3px solid rgb(40 108 88 / 35%);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -269,6 +361,17 @@ h1 {
 
   h1 {
     font-size: 31px;
+  }
+
+  .theme-toggle {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .filter-button {
+    flex: 1;
+    padding: 0 8px;
   }
 }
 
