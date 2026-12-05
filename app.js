@@ -6,6 +6,7 @@ const todoInput = document.querySelector("#todo-input");
 const todoList = document.querySelector("#todo-list");
 const emptyState = document.querySelector("#empty-state");
 const remainingCount = document.querySelector("#remaining-count");
+const clearCompletedButton = document.querySelector("#clear-completed-button");
 const themeToggle = document.querySelector("#theme-toggle");
 const themeIcon = document.querySelector("#theme-icon");
 const themeLabel = document.querySelector("#theme-label");
@@ -113,6 +114,7 @@ function renderTodos() {
   });
 
   const unfinishedCount = todos.filter((todo) => !todo.completed).length;
+  clearCompletedButton.disabled = !todos.some((todo) => todo.completed);
   emptyState.hidden = visibleTodos.length > 0;
   if (visibleTodos.length === 0) {
     emptyState.textContent =
@@ -147,6 +149,18 @@ filterButtons.forEach((button) => {
     updateFilterButtons();
     renderTodos();
   });
+});
+
+clearCompletedButton.addEventListener("click", () => {
+  const completedCount = todos.filter((todo) => todo.completed).length;
+
+  if (completedCount === 0 || !window.confirm(`確定要清除 ${completedCount} 項已完成的待辦事項嗎？`)) {
+    return;
+  }
+
+  todos = todos.filter((todo) => !todo.completed);
+  saveTodos();
+  renderTodos();
 });
 
 todoForm.addEventListener("submit", (event) => {
